@@ -1,6 +1,6 @@
 import express from 'express';
 import request from 'supertest';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { fastJsonOpenApi, fastJsonSchema, openApiSchema, toOpenApiPath } from '../src/index.js';
 
@@ -131,10 +131,27 @@ describe('toOpenApiPath', () => {
 
 describe('openApiSchema', () => {
   it('returns the schema with the shared schemas attached', () => {
-    const schema = openApiSchema(openApi31, '/users/{id}', 'get');
+    const schema = openApiSchema(openApi31, '/users', 'get');
 
-    expect(schema.$ref).toBe('#/components/schemas/User');
+    expect(schema.items.$ref).toBe('#/components/schemas/User');
     expect(schema.components).toBe(openApi31.components);
+  });
+
+  it('puts the shared schema in place of a root $ref', () => {
+    expect(openApiSchema(openApi31, '/users/{id}', 'get')).toEqual({ ...openApi31.components.schemas.User, components: openApi31.components });
+    expect(openApiSchema(swagger20, '/legacy/{id}', 'get')).toEqual({ ...swagger20.definitions.Legacy, definitions: swagger20.definitions });
+  });
+
+  it.each([
+    ['has an $id', { $id: 'Shared', type: 'object' }],
+    ['has its own definitions', { type: 'object', definitions: {} }],
+    ['is a boolean', true],
+    ['is missing', undefined],
+  ])('keeps a root $ref when the shared schema %s', (_label, Shared) => {
+    const $ref = '#/components/schemas/Shared';
+    const document = { paths: { '/': { get: { responses: { 200: { schema: { $ref } } } } } }, components: { schemas: { Shared } } };
+
+    expect(openApiSchema(document, '/', 'get')).toEqual({ $ref, components: document.components });
   });
 
   it('attaches Swagger 2.0 definitions', () => {
@@ -455,6 +472,24 @@ describe('fastJsonOpenApi HTTP semantics', () => {
     expect(res.text).toBe('');
     expect(res.headers['content-type']).toBeUndefined();
     expect(res.headers['content-length']).toBeUndefined();
+  });
+});
+
+describe('fastJsonOpenApi native mechanism', () => {
+  // the native mechanism hands the filtered object to JSON.stringify, the generated code does not
+  it('is used for a response that is a $ref', async () => {
+    const app = express();
+    fastJsonOpenApi(app, openApi31);
+    let calls;
+    app.get('/users/:id', (_req, res) => {
+      const stringify = vi.spyOn(JSON, 'stringify');
+      res.fastJson(user);
+      calls = stringify.mock.calls.map(([value]) => value);
+      stringify.mockRestore();
+    });
+
+    expect((await request(app).get('/users/7')).body).toEqual(serializedUser);
+    expect(calls).toContainEqual(serializedUser);
   });
 });
 
