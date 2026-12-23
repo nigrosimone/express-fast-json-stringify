@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.0.0](https://github.com/nigrosimone/express-fast-json-stringify/compare/v3.0.2...v4.0.0) (2026-12-23)
+
+### ⚠ BREAKING CHANGES
+
+* fast-json-stringify 8, Node.js 24 or newer is required
+
+### Features
+
+* fast-json-stringify 8, Node.js 24 or newer is required ([092c171](https://github.com/nigrosimone/express-fast-json-stringify/commit/092c171f7a109b20d2fe7796909447119a05aef4))
+
+### Performance Improvements
+
+* a document response that is a $ref uses the native mechanism of fast-json-stringify ([2afddf5](https://github.com/nigrosimone/express-fast-json-stringify/commit/2afddf552fd9bd9528273a47e4b7baa77d11ee1d))
+
 ## [3.0.2](https://github.com/nigrosimone/express-fast-json-stringify/compare/v3.0.1...v3.0.2) (2026-11-12)
 
 ### Bug Fixes
