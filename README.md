@@ -18,7 +18,7 @@ First, install the `express-fast-json-stringify` package:
 npm install express-fast-json-stringify
 ```
 
-It requires Express 4.16 or newer (Express 5 included) and Node.js 20 or newer.
+It requires Express 4.16 or newer (Express 5 included) and Node.js 24 or newer.
 
 ## Creating a JSON Schema
 
@@ -288,10 +288,12 @@ How much you gain depends on the payload, and on a current V8 it is not a win ac
 
 | Case                                       | `fast-json-stringify` vs `JSON.stringify`    |
 | ------------------------------------------ | -------------------------------------------- |
-| objects carrying fields outside the schema | much faster (≈11x when 17 of 20 are dropped) |
+| objects carrying fields outside the schema | much faster (≈20x when 17 of 20 are dropped) |
 | a single small object                      | comparable                                   |
 | every field serialized                     | comparable                                   |
-| long strings                               | slower                                       |
+| long strings                               | slightly slower                              |
+
+fast-json-stringify 8 uses its [`native` object mechanism](https://github.com/fastify/fast-json-stringify#objectmechanism) by default. On Node.js 24 it can be slower when many fields are dropped: pass `{ objectMechanism: 'default' }` to go back to the generated code.
 
 Run `npm run example` to get the numbers for your own Node.js version and payload shape before adopting it in a hot path.
 
