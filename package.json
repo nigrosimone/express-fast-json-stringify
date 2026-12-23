@@ -44,10 +44,10 @@
     "prepare": "husky"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "dependencies": {
-    "fast-json-stringify": "^7.3.5"
+    "fast-json-stringify": "^8.0.2"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",

@@ -63,11 +63,7 @@ const shape = (res) => {
   return { status: res.status, headers, text: res.text };
 };
 
-// fulmine wants node 22: its uWebSockets.js binary is not built for older ABIs, so it is only
-// loaded where the tests run
-const nodeMajor = Number(process.versions.node.split('.')[0]);
-
-describe.skipIf(nodeMajor < 22)('on fulmine', () => {
+describe('on fulmine', () => {
   let fulmine;
 
   beforeAll(async () => {

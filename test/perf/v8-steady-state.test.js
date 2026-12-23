@@ -9,10 +9,7 @@ const { execFileSync } = require('node:child_process');
 const path = require('node:path');
 const test = require('node:test');
 
-// node 20 is end of life, and its tiering leaves res.fastJson below TurboFan on this load
-const skip = Number(process.versions.node.split('.')[0]) < 22 && 'needs node 22 or newer';
-
-test('the serialization path does not deoptimize in steady state, and its hot functions stay in TurboFan', { skip }, (t) => {
+test('the serialization path does not deoptimize in steady state, and its hot functions stay in TurboFan', (t) => {
   const env = { ...process.env };
   delete env.NODE_OPTIONS;
   delete env.NODE_V8_COVERAGE;

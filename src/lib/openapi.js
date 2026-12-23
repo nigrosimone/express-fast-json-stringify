@@ -83,6 +83,29 @@ const findResponseSchema = (document, path, method, status, contentType) => {
   return undefined;
 };
 
+const SHARED_REF = /^#\/(?:components\/schemas|definitions)\/[^/~%]+$/;
+
+/**
+ * A schema that is only a `$ref`, replaced by the shared schema it names: with `components` next
+ * to a root `$ref`, fast-json-stringify does not use its native mechanism.
+ *
+ * @param {OpenApiDocument} document
+ * @param {any} schema
+ * @returns {any} the same schema when it is not such a `$ref`, or when the target has its own scope for references
+ */
+const inlineRootRef = (document, schema) => {
+  if (Object.keys(schema).length !== 1 || !SHARED_REF.test(schema.$ref)) {
+    return schema;
+  }
+  /** @type {any} */
+  let target = document;
+  for (const key of schema.$ref.slice(2).split('/')) {
+    target = target?.[key];
+  }
+  const usable = target && typeof target === 'object' && !('$id' in target || 'definitions' in target || 'components' in target);
+  return usable ? target : schema;
+};
+
 /**
  * fast-json-stringify resolves `$ref` as a JSON pointer against the root of the
  * schema it is given, so the document's shared schemas only have to be reachable
@@ -95,7 +118,7 @@ const findResponseSchema = (document, path, method, status, contentType) => {
  * @returns {Schema}
  */
 const withSharedSchemas = (document, schema) => {
-  const result = { .../** @type {Readonly<Record<string, unknown>>} */ (schema) };
+  const result = { ...inlineRootRef(document, schema) };
   if (document.components && result.components === undefined) {
     result.components = document.components;
   }
