@@ -1,7 +1,7 @@
 {
   "name": "express-fast-json-stringify",
   "version": "4.0.0",
-  "description": "With express-fast-json-stringify, you can leverage fast-json-stringify in your Express application to improve JSON serialization performance",
+  "description": "Faster res.json() for Express: compiles your JSON schema or OpenAPI document with fast-json-stringify.",
   "main": "src/index.js",
   "types": "src/index.d.ts",
   "repository": "https://github.com/nigrosimone/express-fast-json-stringify",
@@ -14,7 +14,12 @@
     "schema",
     "jsonschema",
     "validator",
-    "json-schema"
+    "json-schema",
+    "openapi",
+    "performance",
+    "serialization",
+    "res.json",
+    "middleware"
   ],
   "scripts": {
     "fix": "run-s fix:*",
