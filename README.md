@@ -1,6 +1,7 @@
 [![npm version](https://img.shields.io/npm/v/express-fast-json-stringify)](https://www.npmjs.com/package/express-fast-json-stringify)
 [![Tests](https://github.com/nigrosimone/express-fast-json-stringify/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nigrosimone/express-fast-json-stringify/actions/workflows/ci.yml)
 [![Node.js](https://img.shields.io/node/v/express-fast-json-stringify?label=Node.js)](https://nodejs.org)
+[![Coverage](https://codecov.io/gh/nigrosimone/express-fast-json-stringify/branch/main/graph/badge.svg)](https://codecov.io/gh/nigrosimone/express-fast-json-stringify)
 [![License](https://img.shields.io/npm/l/express-fast-json-stringify)](./LICENSE)
 
 JSON serialization is a critical task in web development, particularly for applications built with Node.js and Express.js. While the native JSON serialization in Node.js (`JSON.stringify()`) is straightforward and convenient, it can become a performance bottleneck, especially under heavy load. This documentation introduces [express-fast-json-stringify](https://www.npmjs.com/package/express-fast-json-stringify), a custom middleware package that leverages [fast-json-stringify](https://www.npmjs.com/package/fast-json-stringify) to significantly boost JSON serialization performance in Express applications.
