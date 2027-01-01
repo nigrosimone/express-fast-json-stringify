@@ -52,7 +52,7 @@
     "node": ">=24"
   },
   "dependencies": {
-    "fast-json-stringify": "^8.0.2"
+    "fast-json-stringify": "^8.0.4"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
